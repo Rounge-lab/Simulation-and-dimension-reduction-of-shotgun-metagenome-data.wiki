@@ -2,7 +2,8 @@ This page contains information about how to run the scripts and pipelines in thi
 
 Contents
 ===========
-* [[Dependencies|#Dependencies]]
+* [Dependencies](#Dependencies)
+* [Usage](#Usage)
 
 # Dependencies
 
@@ -45,3 +46,48 @@ The scripts have only been tested on [TSD](https://www.uio.no/tjenester/it/forsk
 * #### [biopython 1.79](https://doi.org/10.1093/bioinformatics/btp163)
 * #### [biom-format 2.1.12](https://doi.org/10.1186/2047-217X-1-7)
 * #### [scikit-learn 1.0.1](http://jmlr.org/papers/v12/pedregosa11a.html)
+
+# Usage
+Bellow the usage of the different scripts and directories are described
+
+## CAMISIM
+This directory contains the pipeline used to generate reads from predefined abundance profiles or _de-novo_. This directory contains all scripts needed to run the pipeline. Minor modifications were needed to make the pipeline run on TSD. The sub folder "config_files" contains the configuration files for the simulations executed in the current Master's thesis. 
+
+The pipeline is created by Fritz et al. (Fritz*, Hofmann*, et al. (2019). CAMISIM: Simulating metagenomes and microbial communities. _Microbiome_, 2019, 7:17. doi:[10.1186/s40168-019-0633-6](https://doi.org/10.1186/s40168-019-0633-6). 
+
+The CAMISIM repository is available [here](https://github.com/CAMI-challenge/CAMISIM)
+
+## CAMISIM_input
+This directory contains the input data and SLURM scripts needed to run the CAMISIM pipeline. Python 3.9.6 is used to execute the pipeline. 
+### _genomes_to_id_all_MAGs.tsv_
+Tab separated data table. It maps genome ids with the file path to genomes.
+* Column 1: Genome id
+* Column 2: file path
+
+### _metadata_all_MAGs.tsv_
+Tab separated data table which maps genome ids with additional information of their classification
+
+* Row 1 (header): genome_ID\tOTU\tNCBI_ID\tnovelty_category
+* Column 1: Genome id
+* Column 2: Operational taxonomic unit (OTU) - membership in some taxonomic unit
+* Column 3: NCBI taxonomy identifier
+* Column 4: novelty category
+
+### 20_5x_scripts
+SLURM scripts to run simulations using a profile based community design on TSD
+
+### 50_10x_scripts
+SLURM scripts to run simulations using a profile based community design on TSD
+
+### abundance_profiles_20_5x
+This directory should contain the abundance profiles for the samples in the 20 MAGs 5x dataset, but due to sensitive information this folder is empty. One file per samle. Each abundance profile is a tsv file with two columns (no header)
+* Column 1: Genome id
+* Column 2: Relative abundance
+
+### abundance_profiles_50_10x
+This directory should contain the abundance profiles for the samples in the 50 MAGs 10x dataset, but due to sensitive information this folder is empty. One file per samle. Each abundance profile is a tsv file with two columns (no header)
+* Column 1: Genome id
+* Column 2: Relative abundance
+
+### slurm_scrits_de_novo
+SLURM scripts to run simulations using a de novo based community design on TSD
