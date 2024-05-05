@@ -3,7 +3,7 @@ This page contains information about how to run the scripts and pipelines in thi
 Contents
 ===========
 * [Dependencies](#Dependencies)
-* [Usage and contents](#Usage_and_contents)
+* [Usage and contents](#Usage-and-contents)
 
 # Dependencies
 
