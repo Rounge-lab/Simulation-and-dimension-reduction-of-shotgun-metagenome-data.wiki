@@ -1,5 +1,9 @@
 This page contains information about how to run the scripts and pipelines in this repository.
 
+Contents
+===========
+* [[Dependencies|#dependencies]]
+
 # Dependencies
 
 ## Operation system
