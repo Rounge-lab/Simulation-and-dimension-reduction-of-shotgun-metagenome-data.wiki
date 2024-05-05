@@ -2,7 +2,7 @@ This page contains information about how to run the scripts and pipelines in thi
 
 Contents
 ===========
-* [[Dependencies|#dependencies]]
+* [[Dependencies|#Dependencies]]
 
 # Dependencies
 
