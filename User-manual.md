@@ -3,7 +3,7 @@ This page contains information about how to run the scripts and pipelines in thi
 Contents
 ===========
 * [Dependencies](#Dependencies)
-* [Usage](#Usage)
+* [Usage and contents](#Usage_and_contents)
 
 # Dependencies
 
@@ -47,7 +47,7 @@ The scripts have only been tested on [TSD](https://www.uio.no/tjenester/it/forsk
 * #### [biom-format 2.1.12](https://doi.org/10.1186/2047-217X-1-7)
 * #### [scikit-learn 1.0.1](http://jmlr.org/papers/v12/pedregosa11a.html)
 
-# Usage
+# Usage and contents
 Bellow the usage of the different scripts and directories are described
 
 ## CAMISIM
