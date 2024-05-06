@@ -70,7 +70,8 @@ The pipeline is created by Fritz et al. (Fritz*, Hofmann*, et al. (2019). CAMISI
 The CAMISIM repository is available [here](https://github.com/CAMI-challenge/CAMISIM)
 
 ## CAMISIM_input
-This directory contains the input data and SLURM scripts needed to run the CAMISIM pipeline. Python 3.9.6 is used to execute the pipeline. 
+This directory contains the input data and SLURM scripts needed to run the CAMISIM pipeline. Python 3.9.6 is used to execute the pipeline. Modules needed to run the pipeline on TSD are specified in the SLURM scripts.
+
 ### _genomes_to_id_all_MAGs.tsv_
 Tab separated data table. It maps genome ids with the file path to genomes.
 * Column 1: Genome id
@@ -105,7 +106,7 @@ This directory should contain the abundance profiles for the samples in the 50 M
 SLURM scripts to run simulations using a de novo based community design on TSD
 
 ## metaphlan
-This directory contains the SNakemake pipeline used to run MetaPhlAn 4 in the current study. 
+This directory contains the Snakemake pipeline used to run MetaPhlAn 4 in the current study. 
 
 To be able to run the pipeline CRCbiome's atalas environment needs to be activated. This is done by running:
 
@@ -117,3 +118,20 @@ When the environment is activated the pipeline can be executed using this comman
 
 The path to the sample table (sample ids) and the path to the fastq files need to be specified in _config/config.yaml_.
 
+## metaphlan_input
+This directory contains the files needed to run the metaphlan pipeline.
+
+### fastq
+This sub directory is where the fastq input files (the reads) should be stored.
+
+### _samples.tsv_
+This files contains the sample ids of the samples that are to be taxonomically profiled. The sample ids need to match the sample ids in the fastq file names. 
+
+## metaphlan_output
+This directory contains the output tables from from MetaPhlan for the differetn simulations in the current study. The files used in the study are named `profiles.tsv`.
+
+## py_env
+This directory contains the conda environment for running Python 3.8.6. The environment is activated by running:
+`source py_env/bin/activate`
+
+## scripts
