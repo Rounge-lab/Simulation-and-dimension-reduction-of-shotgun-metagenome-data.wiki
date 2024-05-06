@@ -151,7 +151,7 @@ This directory contains all R and Python scripts used in the current study.
 
 * functions
 
-	This sub directory contains the script with the R functions made specifically for this study. More information about the functions can be found inside the R script _all_functions.R_.
+	This sub directory contains the script with the R functions made specifically for this study. More information about the functions can be found inside the R script _all_functions.R_ and [here](https://github.com/Rounge-lab/Simulation-and-dimension-reduction-of-shotgun-metagenome-data/wiki/Documentation-for-custom-made-functions).
 
 * metaphlan_preproc
 
