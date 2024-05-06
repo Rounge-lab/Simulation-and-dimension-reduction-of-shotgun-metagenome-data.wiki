@@ -71,39 +71,40 @@ The CAMISIM repository is available [here](https://github.com/CAMI-challenge/CAM
 
 ## CAMISIM_input
 This directory contains the input data and SLURM scripts needed to run the CAMISIM pipeline. Python 3.9.6 is used to execute the pipeline. Modules needed to run the pipeline on TSD are specified in the SLURM scripts.
+* _genomes_to_id_all_MAGs.tsv_ 
+	
+	Tab separated data table. It maps genome ids with the file path to genomes.
+	* Column 1: Genome id
+	* Column 2: file path
 
-### _genomes_to_id_all_MAGs.tsv_
-Tab separated data table. It maps genome ids with the file path to genomes.
-* Column 1: Genome id
-* Column 2: file path
+* _metadata_all_MAGs.tsv_
 
-### _metadata_all_MAGs.tsv_
-Tab separated data table which maps genome ids with additional information of their classification
+	Tab separated data table which maps genome ids with additional information of their classification
+	* Row 1 (header): genome_ID\tOTU\tNCBI_ID\tnovelty_category
+	* Column 1: Genome id
+	* Column 2: Operational taxonomic unit (OTU) - membership in some taxonomic unit
+	* Column 3: NCBI taxonomy identifier
+	* Column 4: novelty category
 
-* Row 1 (header): genome_ID\tOTU\tNCBI_ID\tnovelty_category
-* Column 1: Genome id
-* Column 2: Operational taxonomic unit (OTU) - membership in some taxonomic unit
-* Column 3: NCBI taxonomy identifier
-* Column 4: novelty category
+* 20_5x_scripts contains SLURM scripts to run simulations using a profile based community design on TSD
 
-### 20_5x_scripts
-SLURM scripts to run simulations using a profile based community design on TSD
+* 50_10x_scripts contains SLURM scripts to run simulations using a profile based community design on TSD
 
-### 50_10x_scripts
-SLURM scripts to run simulations using a profile based community design on TSD
+* abundance_profiles_20_5x
 
-### abundance_profiles_20_5x
-This directory should contain the abundance profiles for the samples in the 20 MAGs 5x dataset, but due to sensitive information this folder is empty. One file per samle. Each abundance profile is a tsv file with two columns (no header)
-* Column 1: Genome id
-* Column 2: Relative abundance
+	This directory should contain the abundance profiles for the samples in the 20 MAGs 5x dataset, but due to sensitive information this folder is empty. One file per samle. Each abundance profile is a tsv file with two columns (no header)
+	* Column 1: Genome id
+	* Column 2: Relative abundance
 
-### abundance_profiles_50_10x
-This directory should contain the abundance profiles for the samples in the 50 MAGs 10x dataset, but due to sensitive information this folder is empty. One file per samle. Each abundance profile is a tsv file with two columns (no header)
-* Column 1: Genome id
-* Column 2: Relative abundance
+* abundance_profiles_50_10x
 
-### slurm_scrits_de_novo
-SLURM scripts to run simulations using a de novo based community design on TSD
+	This directory should contain the abundance profiles for the samples in the 50 MAGs 10x dataset, but due to sensitive information this folder is empty. One file per samle. Each abundance profile is a tsv file with two columns (no header)
+	* Column 1: Genome id
+	* Column 2: Relative abundance
+
+* slurm_scrits_de_novo
+	
+	SLURM scripts to run simulations using a de novo based community design on TSD
 
 ## metaphlan
 This directory contains the Snakemake pipeline used to run MetaPhlAn 4 in the current study. 
@@ -121,38 +122,80 @@ The path to the sample table (sample ids) and the path to the fastq files need t
 ## metaphlan_input
 This directory contains the files needed to run the metaphlan pipeline.
 
-### fastq
-This sub directory is where the fastq input files (the reads) should be stored.
+* fastq
 
-### _samples.tsv_
-This files contains the sample ids of the samples that are to be taxonomically profiled. The sample ids need to match the sample ids in the fastq file names. 
+	This sub directory is where the fastq input files (the reads) should be stored.
+
+* _samples.tsv_
+
+	This files contains the sample ids of the samples that are to be taxonomically profiled. The sample ids need to match the sample ids in the fastq file names. 
 
 ## metaphlan_output
 This directory contains the output tables from from MetaPhlan for the differetn simulations in the current study. The files used in the study are named `profiles.tsv`.
 
 ## py_env
 This directory contains the conda environment for running Python 3.8.6. The environment is activated by running:
+
 `source py_env/bin/activate`
 
 ## scripts
 This directory contains all R and Python scripts used in the current study.
 
-### CAMISIM_preproc
-This sub directory contains the script needed to create the input tables for the CAMISIM pipeline in the correct format.
+* CAMISIM_preproc
 
-### de_novo_design_processing_results
-This sub directory contains the scripts where the results from the de novo based community design simulation approaches were processed. 
+	This sub directory contains the script needed to create the input tables for the CAMISIM pipeline in the correct format.
 
-### functions
-This sub directory contains the script with the R functions made specifically for this study. More information about the functions can be found inside the R script _all_functions.R_.
+* de_novo_design_processing_results
 
-### metaphlan_preproc
-This sub directory contains the scripts needed for preprocessing the data for the MetaPhlAn pipeline.
+	This sub directory contains the scripts where the results from the de novo based community design simulation approaches are processed. 
 
-_concat_reads_per_sample.sh_ is used to concatinate the reads from the CAMISIM output. The CAMISIM output contains two fastq file per genome (R1 and R2) for each sample, while the MetaPhlAn pipeline requires two fastq files per sample (with reads form all genomes inside those two files).
+* functions
 
-_rename_files.sh_ is used to rename files from the CAMISIM output. Due to the parallelization I conducted myself, I needed to change the names of the files after CAMISIM was finished, before taxonomically classifying the reads. 
+	This sub directory contains the script with the R functions made specifically for this study. More information about the functions can be found inside the R script _all_functions.R_.
 
-_rename_files_dryrun.sh_ is used to test that _rename_files.sh_ will rename the files correctly. 
+* metaphlan_preproc
 
-_samples_tbl.R_ is used to create the _samples.tsv file, which is required in the [metaphlan pipeline](#metaphlan)
+	This sub directory contains the scripts needed for preprocessing the data for the MetaPhlAn pipeline.
+
+	* _concat_reads_per_sample.sh_ is used to concatinate the reads from the CAMISIM output. The CAMISIM output contains two fastq file per genome (R1 and R2) for each sample, while the MetaPhlAn pipeline requires two fastq files per sample (with reads form all genomes inside those two files).
+
+	* _rename_files.sh_ is used to rename files from the CAMISIM output. Due to the parallelization I conducted myself, I needed to change the names of the files after CAMISIM was finished, before taxonomically classifying the reads. 
+
+	* _rename_files_dryrun.sh_ is used to test that _rename_files.sh_ will rename the files correctly. 
+
+	* _samples_tbl.R_ is used to create the _samples.tsv file, which is required in the [metaphlan pipeline](#metaphlan)
+
+* profile_based_design_processing_results
+
+	This sub directory contains the scripts where the results from the profile based community design simulation approaches are processed. The scripts also contain code where the abundance profiles are generated. 
+
+	* _data_ contains the stored results from looping over PCoA dimensions inside the scripts called _profile_based_design_analysis_selected_data.R_ and _analysis_metaphlan_post_simulation.R_. The results are stored in a .rds format. 
+
+	* _analysis_metaphlan_post_simulation.R_ is where the MetaPhlAn data, based on the reads from the 20 MAGs 5x and 50 MAGs 10x abundance profiles, are processed. Dimension reduction and clustering is also conducted.
+
+	* _finding_sample_paths.R_ is a script that can be used to find the complete paths of the storage location of the abundance profiles that are going to be used in the CAMISIM pipeline when simulating using a profile based community design. The paths to the abundance profiles are needed in the configuration file of the [CAMISIM pipeline](#CAMISIM).
+
+	* _pcoa_looping_plots_with_sim_metaphlan_real_data.R_ is where the collective plots for the PCoA dimensions looping is created. Results from the _data_ folder are gathered into one table and plotted. These plots contains the results from the simulated data (10 MAGs 2x, 20 MAGs 5x, 50 MAGs 10x, and 100 MAGs 20x), the simulated MetaPhlAn data (20 MAGs 5x MetaPhlAn, 50 MAGs 10x MetaPhlAn), and the real data with sex and screening center as grouping variables. 
+
+	* _permanova_analysis.R_ is where the PERMANOVA analysis for all datasets is performed. 
+
+	* _profile_based_design_analysis_all_data.R_ is where the 20 abundance profiles are generated. PCoA is conducted on all datasets, and the resulting PCoA plots is plotted in an annotated grid. 
+
+	* _profile_based_design_analysis_selected_data.R_ is where the 4 selected abundance profiles and their results from dimension reduction and clustering are processed. 
+
+	* _umap_python_script.py_ is a script performng dimension reduction with UMAP for the different datasets. 
+
+## umap_embedding_data
+This directory contains the resulting UMAP dimensions for the simulated and real data when varying the parameter settings for UMAP. 
+
+## umap_embedding_data_metaphlan
+This directory contains the resulting UMAP dimensions for the simulated MetaPhlAn data when varying the parameter settings for UMAP. 
+
+## umap_input_data
+This directory should contain the abundance profiles and datasets that are to be used in UMAP.
+
+## umap_input_data_metaphlan
+This directory should contain the MetaPhlAn datasets that are to be used in UMAP.
+
+## umap_plotting_data
+This directory contains the results when using UMAP dimensions for clustering. These results are used for plotting in _profile_based_design_analysis_all_data.R_ . The results are stored in a .rds format.
