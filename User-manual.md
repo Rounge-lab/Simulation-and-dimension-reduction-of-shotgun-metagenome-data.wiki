@@ -6,7 +6,16 @@ Contents
 * [Usage and contents](#Usage-and-contents)
 	* [CAMISIM](#CAMISIM)
 	* [CAMISIM_input](#CAMISIM_input)
-
+	* [metaphlan](#metaphlan)
+	* [metaphlan_input](#metaphlan_input)
+	* [metaphlan_output](#metaphlan_output)
+	* [py_env](#py_env)
+	* [scripts](#scripts)
+	* [umap_embedding_data](#umap_embedding_data)
+	* [umap_embedding_data_metaphlan](#umap_embedding_data_metaphlan)
+	* [umap_input_data](#umap_input_data)
+	* [umap_input_data_metaphlan](#umap_input_data_metaphlan)
+	* [umap_plotting_data](#umap_plotting_data)
 
 # Dependencies
 
@@ -94,3 +103,17 @@ This directory should contain the abundance profiles for the samples in the 50 M
 
 ### slurm_scrits_de_novo
 SLURM scripts to run simulations using a de novo based community design on TSD
+
+## metaphlan
+This directory contains the SNakemake pipeline used to run MetaPhlAn 4 in the current study. 
+
+To be able to run the pipeline CRCbiome's atalas environment needs to be activated. This is done by running:
+
+`conda activate /PATH/atlasenv/`
+
+When the environment is activated the pipeline can be executed using this command:
+
+`snakemake -j 20 --use-conda --conda-prefix /PATH/snakemake_condas/`
+
+The path to the sample table (sample ids) and the path to the fastq files need to be specified in _config/config.yaml_.
+
