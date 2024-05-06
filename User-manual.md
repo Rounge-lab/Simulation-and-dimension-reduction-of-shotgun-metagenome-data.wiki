@@ -135,3 +135,24 @@ This directory contains the conda environment for running Python 3.8.6. The envi
 `source py_env/bin/activate`
 
 ## scripts
+This directory contains all R and Python scripts used in the current study.
+
+### CAMISIM_preproc
+This sub directory contains the script needed to create the input tables for the CAMISIM pipeline in the correct format.
+
+### de_novo_design_processing_results
+This sub directory contains the scripts where the results from the de novo based community design simulation approaches were processed. 
+
+### functions
+This sub directory contains the script with the R functions made specifically for this study. More information about the functions can be found inside the R script _all_functions.R_.
+
+### metaphlan_preproc
+This sub directory contains the scripts needed for preprocessing the data for the MetaPhlAn pipeline.
+
+_concat_reads_per_sample.sh_ is used to concatinate the reads from the CAMISIM output. The CAMISIM output contains two fastq file per genome (R1 and R2) for each sample, while the MetaPhlAn pipeline requires two fastq files per sample (with reads form all genomes inside those two files).
+
+_rename_files.sh_ is used to rename files from the CAMISIM output. Due to the parallelization I conducted myself, I needed to change the names of the files after CAMISIM was finished, before taxonomically classifying the reads. 
+
+_rename_files_dryrun.sh_ is used to test that _rename_files.sh_ will rename the files correctly. 
+
+_samples_tbl.R_ is used to create the _samples.tsv file, which is required in the [metaphlan pipeline](#metaphlan)
