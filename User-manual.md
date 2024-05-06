@@ -1,4 +1,4 @@
-This page contains information about how to run the scripts and pipelines in this repository.
+This page contains information about the contents and usage of the repository.
 
 Contents
 ===========
@@ -19,7 +19,7 @@ Contents
 
 # Dependencies
 
-## Operation system
+## Operating System
 The scripts have only been tested on [TSD](https://www.uio.no/tjenester/it/forskning/sensitiv/) and might fail to run on any other systems.
 
 ## Software
@@ -60,7 +60,7 @@ The scripts have only been tested on [TSD](https://www.uio.no/tjenester/it/forsk
 * #### [scikit-learn 1.0.1](http://jmlr.org/papers/v12/pedregosa11a.html)
 
 # Usage and contents
-Bellow the usage of the different scripts and directories are described
+Below the usage of the different scripts and directories are described
 
 ## CAMISIM
 This directory contains the pipeline used to generate reads from predefined abundance profiles or _de-novo_. This directory contains all scripts needed to run the pipeline. Minor modifications were needed to make the pipeline run on TSD. The sub folder "config_files" contains the configuration files for the simulations executed in the current Master's thesis. 
@@ -131,7 +131,7 @@ This directory contains the files needed to run the metaphlan pipeline.
 	This files contains the sample ids of the samples that are to be taxonomically profiled. The sample ids need to match the sample ids in the fastq file names. 
 
 ## metaphlan_output
-This directory contains the output tables from from MetaPhlan for the differetn simulations in the current study. The files used in the study are named `profiles.tsv`.
+This directory contains the output tables from MetaPhlan for the differetn simulations in the current study. The files used in the study are named `profiles.tsv`.
 
 ## py_env
 This directory contains the conda environment for running Python 3.8.6. The environment is activated by running:
@@ -157,7 +157,7 @@ This directory contains all R and Python scripts used in the current study.
 
 	This sub directory contains the scripts needed for preprocessing the data for the MetaPhlAn pipeline.
 
-	* _concat_reads_per_sample.sh_ is used to concatinate the reads from the CAMISIM output. The CAMISIM output contains two fastq file per genome (R1 and R2) for each sample, while the MetaPhlAn pipeline requires two fastq files per sample (with reads form all genomes inside those two files).
+	* _concat_reads_per_sample.sh_ is used to concatenate the reads from the CAMISIM output. The CAMISIM output contains two fastq file per genome (R1 and R2) for each sample, while the MetaPhlAn pipeline requires two fastq files per sample (with reads form all genomes inside those two files).
 
 	* _rename_files.sh_ is used to rename files from the CAMISIM output. Due to the parallelization I conducted myself, I needed to change the names of the files after CAMISIM was finished, before taxonomically classifying the reads. 
 
