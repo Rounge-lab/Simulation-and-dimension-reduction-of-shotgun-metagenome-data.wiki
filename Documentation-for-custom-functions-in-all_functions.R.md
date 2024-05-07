@@ -29,7 +29,7 @@ List of Functions
 
 ## process_metaphlan_table_rel_abundance_filtering
 
-**Purpose**: Filter raw Metaphlan tables to include only species-level data and converts the values into to relative abundances (0-1).
+**Purpose**: Filter raw MetaPhlAn tables to include only species-level data and converts the values into to relative abundances (0-1).
 
 **Parameters**:
 - `filepath`: String, the path to the Metaphlan table. This should be a tab-delimited file.
@@ -43,7 +43,7 @@ processed_data <- process_metaphlan_table_rel_abundance_filtering("path/to/metap
 ```
 ## process_metaphlan_table_pcoa
 
-**Purpose**: Prepares a MetaPhlAn table for Principal Coordinates Analysis (PCoA). This function transposes the table, converts abundance values to numeric, and adds a data source identifier, making it suitable for PCoA analysis.
+**Purpose**: Prepares a MetaPhlAn table for PCoA. This function transposes the table, converts abundance values to numeric, and adds a data source identifier.
 
 **Parameters**:
 - `metaphlan_df`: DataFrame - The processed MetaPhlAn data frame, expected to have species as rows and samples as columns with relative abundance values (0-1).
@@ -60,7 +60,7 @@ metaphlan_pcoa_df <- process_metaphlan_table_pcoa(metaphlan_df, "Dataset1")
 
 ## get_random_samples
 
-**Purpose**: Extracts a specified number of random rows (samples) from a MetaPhlAn data frame prepared for PCoA analysis. This function is useful for creating subsamples of data for testing or further analysis.
+**Purpose**: Extracts a specified number of random rows (samples) from a MetaPhlAn data frame prepared for PCoA analysis. 
 
 **Parameters**:
 - `metaphlan_data`: DataFrame - A data frame containing MetaPhlAn output data specifically structured by the `process_metaphlan_table_pcoa` function, with samples as rows and species as columns.
@@ -77,7 +77,7 @@ subset_metaphlan_data <- get_random_samples(metaphlan_data, 10, seed = 42)
 ```
 ## joining_data
 
-**Purpose**: Joins two MetaPhlAn data frames, which have been pre-processed for PCoA analysis. It combines the data frames row-wise and replaces any resulting NA values with zeros. This function is especially useful for aggregating data from different datasets or experimental conditions into a single dataset for comprehensive analysis.
+**Purpose**: Joins two MetaPhlAn data frames, which have been pre-processed for PCoA analysis. It combines the data frames row-wise and replaces any resulting NA values with zeros. 
 
 **Parameters**:
 - `df1`: DataFrame - A data frame, structured by the `process_metaphlan_table_pcoa` function, containing MetaPhlAn output data with samples as rows and species as columns.
@@ -94,7 +94,7 @@ combined_metaphlan_data <- joining_data(processed_metaphlan_data1, processed_met
 
 ## perform_pcoa_and_plot
 
-**Purpose**: Conducts a principal coordinates analysis (PCoA) on a given MetaPhlAn data frame preprocessed for PCoA and generates two plots: a PCoA plot and a scree plot. This function is useful for visualizing the multidimensional scaling of microbial community data and understanding the variance explained by the principal coordinates.
+**Purpose**: Conducts a principal coordinates analysis (PCoA) on a given MetaPhlAn data frame preprocessed for PCoA and generates two plots: a PCoA plot and a scree plot. 
 
 **Parameters**:
 - `df`: DataFrame - A data frame containing processed MetaPhlAn output data, structured by the `process_metaphlan_table_pcoa` function, with samples as rows and species as columns.
@@ -375,7 +375,7 @@ writing_files <- write_profiles_to_file(df.long, out_dir)
 
 ## profiles_pcoa_plot
 
-**Purpose**: Performs Principal Coordinate Analysis (PCoA) based on abundance profiles and plots the results. This function prepares the data for PCoA, calculates distance matrices, runs the PCoA, and then generates a PCoA plot, a scree plot, and a box plot of PCoA scores for each dimension. It provides a comprehensive visualization of the data’s dimensional structure and variability.
+**Purpose**: Performs Principal Coordinate Analysis (PCoA) based on abundance profiles and plots the results. This function prepares the data for PCoA, calculates distance matrices, runs the PCoA, and then generates a PCoA plot, a scree plot, and a box plot of PCoA scores for each dimension. 
 
 **Parameters**:
 - `df.long`: DataFrame - A long-format DataFrame of relative abundance profiles.
@@ -419,7 +419,7 @@ export_data_for_umap(df_list = abundance_profiles, suffixes = suffixes, output_d
 
 ## plotting_umap
 
-**Purpose**: Creates UMAP plots for visualizing high-dimensional abundance profiles grouped by sample categories. This function processes the data to extract the necessary information for UMAP plotting, reads the UMAP embeddings from CSV files, generates individual UMAP plots for each file, and compiles them into a grid layout. It also adds annotations for the total number of MAGs in the title.
+**Purpose**: Creates UMAP plots for visualizing high-dimensional abundance profiles grouped by sample categories. This function processes the data to extract the necessary information for UMAP plotting, reads the UMAP embeddings from CSV files, generates individual UMAP plots for each file, and compiles them into a grid layout.
 
 **Parameters**:
 - `files`: Vector of strings - Paths to CSV files containing UMAP embeddings.
@@ -549,7 +549,7 @@ export_data_for_umap_metaphlan(df_list = metaphlan_tables, suffixes = suffixes, 
 
 ## plotting_umap_metaphlan
 
-**Purpose**: Creates UMAP plots for visualizing high-dimensional abundance profiles, specifically tailored for MetaPhlAn data. This function processes the data to extract the necessary information for UMAP plotting, reads the UMAP embeddings from CSV files, generates individual UMAP plots for each file, and compiles them into a grid layout. Annotations for the total number of MAGs in the title are also added.
+**Purpose**: Creates UMAP plots for visualizing high-dimensional abundance profiles, specifically tailored for MetaPhlAn data. This function processes the data to extract the necessary information for UMAP plotting, reads the UMAP embeddings from CSV files, generates individual UMAP plots for each file, and compiles them into a grid layout.
 
 **Parameters**:
 - `files`: Vector of strings - Paths to CSV files containing UMAP embeddings.
