@@ -1,4 +1,4 @@
-This wiki page serves as documentation for the custom R functions defined in the [all_functions.R](https://github.com/Rounge-lab/Simulation-and-dimension-reduction-of-shotgun-metagenome-data/blob/main/scripts/functions/all_functions.R) script, designed specifically to process and analyze MetaPhlAn tables as well as to perform Principal Coordinates Analysis (PCoA) and various plotting tasks. 
+This wiki page serves as documentation for the custom R functions defined in [all_functions.R](https://github.com/Rounge-lab/Simulation-and-dimension-reduction-of-shotgun-metagenome-data/blob/main/scripts/functions/all_functions.R), designed specifically to process and analyze MetaPhlAn tables as well as to perform Principal Coordinates Analysis (PCoA) and various plotting tasks. 
 
 List of Functions
 ===========
