@@ -13,8 +13,6 @@ Contents
 	* [scripts](#scripts)
 	* [umap_embedding_data](#umap_embedding_data)
 	* [umap_embedding_data_metaphlan](#umap_embedding_data_metaphlan)
-	* [umap_input_data](#umap_input_data)
-	* [umap_input_data_metaphlan](#umap_input_data_metaphlan)
 	* [umap_plotting_data](#umap_plotting_data)
 
 # Dependencies
@@ -190,12 +188,6 @@ This directory contains the resulting UMAP dimensions for the simulated and real
 
 ## umap_embedding_data_metaphlan
 This directory contains the resulting UMAP dimensions for the simulated MetaPhlAn data when varying the parameter settings for UMAP. 
-
-## umap_input_data
-This directory should contain the abundance profiles and datasets that are to be used in UMAP.
-
-## umap_input_data_metaphlan
-This directory should contain the MetaPhlAn datasets that are to be used in UMAP.
 
 ## umap_plotting_data
 This directory contains the results when using UMAP dimensions for clustering. These results are used for plotting in _profile_based_design_analysis_all_data.R_ . The results are stored in a .rds format.
