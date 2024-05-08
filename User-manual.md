@@ -9,6 +9,7 @@ Contents
 	* [metaphlan](#metaphlan)
 	* [metaphlan_input](#metaphlan_input)
 	* [metaphlan_output](#metaphlan_output)
+	* [py_env.yml](#py_envyml)
 	* [scripts](#scripts)
 	* [umap_embedding_data](#umap_embedding_data)
 	* [umap_embedding_data_metaphlan](#umap_embedding_data_metaphlan)
@@ -132,6 +133,9 @@ This directory contains the files needed to run the metaphlan pipeline.
 ## metaphlan_output
 This directory contains the output tables from MetaPhlan for the differetn simulations in the current study. The files used in the study are named `profiles.tsv`.
 
+## py_env.yml
+The yml file describing the conda environment where Python 3.8.6 is described. 
+
 ## scripts
 This directory contains all R and Python scripts used in the current study.
 
@@ -177,7 +181,7 @@ This directory contains all R and Python scripts used in the current study.
 
 	* _profile_based_design_analysis_selected_data.R_ is where the 4 selected abundance profiles and their results from dimension reduction and clustering are processed. 
 
-	* _umap_python_script.py_ is a script performng dimension reduction with UMAP for the different datasets. Script was run using Python 3.8.6.
+	* _umap_python_script.py_ is a script performng dimension reduction with UMAP for the different datasets. Script was run using Python 3.8.6 in the [py_env environment](#py_envyml).
 
 ## umap_embedding_data
 This directory contains the resulting UMAP dimensions for the simulated and real data when varying the parameter settings for UMAP. 
