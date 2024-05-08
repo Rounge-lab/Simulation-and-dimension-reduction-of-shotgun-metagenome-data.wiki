@@ -62,7 +62,9 @@ Below the usage of the different scripts and directories are described
 ## CAMISIM
 This directory contains the pipeline used to generate reads from predefined abundance profiles or _de-novo_. This directory contains all scripts needed to run the pipeline. Minor modifications were needed to make the pipeline run on TSD. The sub folder "config_files" contains the configuration files for the simulations executed in the current Master's thesis. 
 
-The pipeline is created by Fritz et al. (Fritz*, Hofmann*, et al. (2019). CAMISIM: Simulating metagenomes and microbial communities. _Microbiome_, 2019, 7:17. doi:[10.1186/s40168-019-0633-6](https://doi.org/10.1186/s40168-019-0633-6)). 
+The pipeline is developed by Fritz*, Hofmann*, et al. (2019). If you use CAMISIM, please cite their publication at _Microbiome_:
+
+Fritz*, Hofmann*, et al. (2019). **CAMISIM: Simulating metagenomes and microbial communities**. _Microbiome_, 2019, 7:17. doi:[10.1186/s40168-019-0633-6](https://doi.org/10.1186/s40168-019-0633-6)). 
 
 The CAMISIM repository is available [here](https://github.com/CAMI-challenge/CAMISIM)
 
